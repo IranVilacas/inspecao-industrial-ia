@@ -107,16 +107,31 @@ function summaryLine(list) {
 
 /* ---------- Navegação por páginas ---------- */
 const PAGES = [{ id:'geral', icon:'📊', label:'Visão geral' }, ...TYPES, { id:'informacoes', icon:'ℹ️', label:'Informações' }];
-$('#tabs').innerHTML = PAGES.map(p =>
+$('#tabsList').innerHTML = PAGES.map(p =>
   `<a class="tab" data-page="${p.id}" href="#${p.id}">${p.icon} ${p.label}</a>`).join('');
+/* Menu de seleção recolhível: recolhe ao escolher uma inspeção
+   (Equipamentos, Solda, Pintura etc.) e reabre ao clicar no botão
+   de cima (toggle). Vale no celular e no computador. */
+const tabsNav = $('#tabs'), tabsToggle = $('#tabsToggle');
+function setTabsOpen(open) {
+  tabsNav.classList.toggle('collapsed', !open);
+  tabsToggle.setAttribute('aria-expanded', String(open));
+  tabsToggle.title = open ? 'Recolher o menu de inspeções' : 'Abrir o menu de inspeções';
+}
+const tabsOpen = () => !tabsNav.classList.contains('collapsed');
+tabsToggle.addEventListener('click', () => setTabsOpen(!tabsOpen()));
+document.querySelectorAll('.tab').forEach(a =>
+  a.addEventListener('click', () => setTabsOpen(false)));
 function showPage() {
   const id = (location.hash || '#geral').slice(1);
   const valid = PAGES.some(p => p.id === id) ? id : 'geral';
   document.querySelectorAll('.page').forEach(sec => { sec.hidden = sec.id !== 'page-' + valid; });
   document.querySelectorAll('.tab').forEach(a => a.classList.toggle('active', a.dataset.page === valid));
+  const current = PAGES.find(p => p.id === valid);
+  if (current) $('#tabsCurrent').textContent = `${current.icon} ${current.label}`;
   window.scrollTo({ top: 0 });
 }
-window.addEventListener('hashchange', showPage);
+window.addEventListener('hashchange', () => { showPage(); setTabsOpen(false); });
 
 /* ---------- Páginas dos ensaios (LP, PM, espessura, solda, pintura) ---------- */
 function fieldHtml(f) {

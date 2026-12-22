@@ -10,7 +10,7 @@ Site: https://iranvilacas.github.io/inspecao-industrial-ia/
 Centraliza equipamentos, fotos, observações de campo e laudos, ajudando a priorizar manutenção pelo risco.
 
 ## Como funciona
-1. Escolha o tipo de inspeção nas abas (visão geral + 7 tipos + aba Informações).
+1. Escolha o tipo de inspeção no menu recolhível (visão geral + 7 tipos + Informações): ele recolhe ao clicar numa opção e reabre ao clicar no botão “Selecionar inspeção”.
 2. Cadastre com os campos daquele ensaio (ex.: método/revelador no LP, técnica/partícula no PM, nominal × medida na espessura com perda calculada, técnica/sonda/acoplante no ultrassom, processo/defeitos na solda, DFT/aderência na pintura), data de **início** e **avanço inicial**.
 3. Atualize o avanço pelo controle deslizante na lista: 0% = não iniciada, 1–99% = em andamento, 100% = concluída.
 4. Acompanhe avanço médio por tipo na visão geral, priorize pelos alertas alto/crítico e gere o laudo em PDF.
