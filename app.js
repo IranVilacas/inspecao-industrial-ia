@@ -112,9 +112,10 @@ $('#tabsList').innerHTML = PAGES.map(p =>
 /* Menu de seleção recolhível: recolhe ao escolher uma inspeção
    (Equipamentos, Solda, Pintura etc.) e reabre ao clicar no botão
    de cima (toggle). Vale no celular e no computador. */
-const tabsNav = $('#tabs'), tabsToggle = $('#tabsToggle');
+const tabsNav = $('#tabs'), tabsToggle = $('#tabsToggle'), tabsList = $('#tabsList');
 function setTabsOpen(open) {
   tabsNav.classList.toggle('collapsed', !open);
+  tabsList.style.display = open ? 'flex' : 'none';
   tabsToggle.setAttribute('aria-expanded', String(open));
   tabsToggle.title = open ? 'Recolher o menu de inspeções' : 'Abrir o menu de inspeções';
 }
