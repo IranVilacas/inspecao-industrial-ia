@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspeção Industrial com IA — Iran Vilacas</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div><h1>🏭 Inspeção Industrial <span>com IA</span></h1><p>Equipamentos • fotos • laudos • alertas de corrosão — protótipo de portfólio (IA simulada e transparente)</p></div>
+<button id="printBtn">🖨️ Relatório geral</button></header>
+<main>
+<section class="kpis" id="kpis"></section>
+<section class="grid">
+<form id="form" class="card"><h2>Cadastrar equipamento / inspeção</h2>
+<label>Nome/tag<input name="name" required placeholder="Ex.: Vaso V-101"></label>
+<label>Tipo<select name="type"><option>Vaso de pressão</option><option>Tanque</option><option>Tubulação</option><option>Estrutura metálica</option><option>Guindaste</option></select></label>
+<label>Local<input name="location" required placeholder="Ex.: Plataforma MV-15 / convés"></label>
+<label>Ambiente<select name="environment"><option value="offshore">Offshore</option><option value="quimico">Químico</option><option value="terrestre">Terrestre</option></select></label>
+<label>Corrosão observada (0–10)<input name="corrosion" type="range" min="0" max="10" value="4"><output id="corrOut">4</output></label>
+<label>Espessura restante (%)<input name="thickness" type="number" min="10" max="100" value="85" required></label>
+<label>Idade (anos)<input name="ageYears" type="number" min="0" max="60" value="5" required></label>
+<label>Revestimento<select name="coating"><option value="integro">Íntegro</option><option value="danificado">Danificado</option></select></label>
+<label>Foto da inspeção<input name="photo" type="file" accept="image/*"></label>
+<label>Observações<textarea name="notes" placeholder="Ex.: pitting localizado, pintura descascando..."></textarea></label>
+<button class="primary">Analisar e salvar</button></form>
+<div>
+<div class="card"><h2>⚠️ Alertas de corrosão</h2><ul id="alerts"></ul></div>
+<div class="card"><h2>Equipamentos inspecionados</h2>
+<input id="search" placeholder="Buscar por nome, tipo ou local...">
+<div id="list"></div></div>
+</div></section></main>
+<dialog id="reportDlg"><pre id="reportText"></pre><img id="reportImg" alt=""><div class="row"><button onclick="window.print()">Imprimir / PDF</button><button onclick="document.getElementById('reportDlg').close()">Fechar</button></div></dialog>
+<footer>Projeto original de Iran Vilacas — Sistemas de Informação. Dados salvos só no navegador (localStorage). Score é regra determinística explicável, não substitui inspeção certificada.</footer>
+<script src="core.js"></script><script src="app.js"></script></body></html>
