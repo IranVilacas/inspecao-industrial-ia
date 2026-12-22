@@ -1,15 +1,35 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inspeção Industrial — Iran Vilacas</title><link rel="icon" href="marca-iran.jpg"><meta name="description" content="Inspeção Industrial de Iran Vilacas: equipamentos, fotos, laudos e alertas de corrosão."><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="brand"><img class="marca" src="marca-iran.jpg" alt="Marca de Iran Vilacas — personagem cyberpunk de óculos verdes"><div><h1>🏭 Inspeção Industrial</h1><p class="marca-nome">Iran Vilacas</p><p>Equipamentos • fotos • laudos • alertas de corrosão — protótipo de portfólio</p></div></div>
+<title>Inspeção Industrial — Iran Vilacas</title><link rel="icon" href="marca-iran.jpg"><meta name="description" content="Inspeção Industrial de Iran Vilacas: equipamentos, líquido penetrante, partícula magnética, medição de espessura, ensaio visual de solda e pintura, com início, avanço e laudos."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><img class="marca" src="marca-iran.jpg" alt="Marca de Iran Vilacas — personagem cyberpunk de óculos verdes"><div><h1>🏭 Inspeção Industrial</h1><p class="marca-nome">Iran Vilacas</p><p>Equipamentos • LP • PM • espessura • solda • pintura — início, avanço e laudos</p></div></div>
 <button id="printBtn">🖨️ Relatório geral</button></header>
+<nav id="tabs" aria-label="Tipos de inspeção"></nav>
 <main>
+<!-- VISÃO GERAL -->
+<section class="page" id="page-geral">
 <section class="kpis" id="kpis"></section>
-<section class="grid">
+<div class="card"><h2>📊 Avanço por tipo de inspeção</h2><p class="hint">Toque num cartão para abrir a página daquele ensaio, cadastrar e acompanhar início e avanço.</p><div id="typeCards" class="type-cards"></div></div>
+<div class="card" style="margin-top:16px"><h2>⚠️ Alertas de corrosão (equipamentos)</h2><ul id="alerts"></ul></div>
+<section class="card info" id="sobre"><h2>Sobre o projeto</h2><p>Plataforma criada por <b>Iran Vilacas</b>, unindo experiência offshore e de inspeção de pintura com Sistemas de Informação. Cada tipo de ensaio tem sua página: <b>Inspeção de Equipamentos</b>, <b>Líquido Penetrante (LP)</b>, <b>Partícula Magnética (PM)</b>, <b>Medição de Espessura</b>, <b>Ensaio Visual de Solda</b> e <b>Pintura</b> — com formulário próprio, data de início, avanço em % e status.</p></section>
+<section class="card info" id="como-funciona"><h2>Como funciona</h2><ol><li><b>Escolha o tipo</b> de inspeção nas abas acima.</li><li><b>Cadastre</b> com os campos daquele ensaio, data de <b>início</b> e <b>avanço inicial</b>.</li><li><b>Atualize o avanço</b> pelo controle deslizante na lista: 0% = não iniciada, 1–99% = em andamento, 100% = concluída.</li><li><b>Acompanhe</b> o avanço médio por tipo na visão geral e gere laudos/relatório em PDF.</li></ol></section>
+<section class="card info" id="beneficios"><h2>Benefícios</h2><ul><li>Uma página para cada ensaio, sem misturar registros.</li><li>Início e avanço visíveis: sabe o que começou, o que está andando e o que concluiu.</li><li>Score de risco de corrosão e alertas nos equipamentos.</li><li>Laudo padronizado, pronto para imprimir ou salvar em PDF.</li><li>Funciona no celular e no computador, sem instalar nada.</li></ul></section>
+<section class="card info" id="faq"><h2>Perguntas frequentes</h2>
+<details><summary>O score substitui uma inspeção certificada?</summary><p>Não. É uma ferramenta de triagem e priorização. Inspeções oficiais seguem normas e profissionais certificados.</p></details>
+<details><summary>Como o status é definido?</summary><p>Pelo avanço: 0% não iniciada, 1–99% em andamento, 100% concluída.</p></details>
+<details><summary>Onde ficam meus dados?</summary><p>Só no seu navegador (localStorage). Nada é enviado para servidor nesta versão.</p></details>
+<details><summary>Posso usar no celular em campo?</summary><p>Sim, o layout é responsivo e aceita foto tirada na hora.</p></details></section>
+</section>
+
+<!-- EQUIPAMENTOS -->
+<section class="page" id="page-equipamentos" hidden>
+<div class="card page-head"><h2>🏭 Inspeção de Equipamentos</h2><p class="hint">Vasos, tanques, tubulações e estruturas: corrosão, espessura restante, score de risco, início e avanço.</p><div id="sum-equipamentos" class="sum"></div></div>
+<section class="grid" style="margin-top:16px">
 <form id="form" class="card"><h2>Cadastrar equipamento / inspeção</h2>
 <label>Nome/tag<input name="name" required placeholder="Ex.: Vaso V-101"></label>
 <label>Tipo<select name="type"><option>Vaso de pressão</option><option>Tanque</option><option>Tubulação</option><option>Estrutura metálica</option><option>Guindaste</option></select></label>
-<label>Local<input name="location" required placeholder="Ex.: Plataforma MV-15 / convés"></label>
+<label>Local<input name="location" required placeholder="Ex.: Plataforma / convés"></label>
 <label>Ambiente<select name="environment"><option value="offshore">Offshore</option><option value="quimico">Químico</option><option value="terrestre">Terrestre</option></select></label>
+<label>Data de início<input name="startDate" type="date" required></label>
+<label>Avanço inicial (%)<input name="progress" type="range" min="0" max="100" step="5" value="0"><output id="progOut">0%</output></label>
 <label>Corrosão observada (0–10)<input name="corrosion" type="range" min="0" max="10" value="4"><output id="corrOut">4</output></label>
 <label>Espessura restante (%)<input name="thickness" type="number" min="10" max="100" value="85" required></label>
 <label>Idade (anos)<input name="ageYears" type="number" min="0" max="60" value="5" required></label>
@@ -17,20 +37,14 @@
 <label>Foto da inspeção<input name="photo" type="file" accept="image/*"></label>
 <label>Observações<textarea name="notes" placeholder="Ex.: pitting localizado, pintura descascando..."></textarea></label>
 <button class="primary">Analisar e salvar</button></form>
-<div>
-<div class="card"><h2>⚠️ Alertas de corrosão</h2><ul id="alerts"></ul></div>
 <div class="card"><h2>Equipamentos inspecionados</h2>
 <input id="search" placeholder="Buscar por nome, tipo ou local...">
 <div id="list"></div></div>
-</div></section><section class="card info" id="sobre"><h2>Sobre o projeto</h2><p>Plataforma criada por <b>Iran Vilacas</b>, unindo experiência offshore e de inspeção de pintura com Sistemas de Informação. Centraliza equipamentos, fotos de inspeção, observações de campo e laudos, ajudando a priorizar o que precisa de manutenção primeiro.</p></section>
-<section class="card info" id="como-funciona"><h2>Como funciona</h2><ol><li><b>Cadastre</b> o equipamento (nome/tag, tipo, local e ambiente).</li><li><b>Registre</b> corrosão observada, espessura restante, idade, revestimento, foto e observações.</li><li><b>Receba o score de risco</b> (0–100) calculado por regra transparente e explicável.</li><li><b>Priorize</b> pelos alertas alto/crítico e gere o laudo imprimível em PDF.</li></ol></section>
-<section class="card info" id="beneficios"><h2>Benefícios</h2><ul><li>Visão rápida dos equipamentos críticos no dashboard.</li><li>Histórico organizado com foto e observações de cada inspeção.</li><li>Priorização de manutenção por risco, não por achismo.</li><li>Laudo padronizado, pronto para imprimir ou salvar em PDF.</li><li>Funciona no celular e no computador, sem instalar nada.</li></ul></section>
-<section class="card info" id="faq"><h2>Perguntas frequentes</h2>
-<details><summary>O score substitui uma inspeção certificada?</summary><p>Não. É uma ferramenta de triagem e priorização. Inspeções oficiais seguem normas e profissionais certificados.</p></details>
-<details><summary>Como o score é calculado?</summary><p>Por regra determinística e auditável: corrosão observada, perda de espessura, idade, ambiente (offshore/químico) e estado do revestimento.</p></details>
-<details><summary>Onde ficam meus dados?</summary><p>Só no seu navegador (localStorage). Nada é enviado para servidor nesta versão.</p></details>
-<details><summary>Posso usar no celular em campo?</summary><p>Sim, o layout é responsivo e aceita foto tirada na hora.</p></details></section>
+</section></section>
+
+<!-- Páginas dos demais ensaios são geradas pelo app.js a partir da configuração de cada tipo -->
+<div id="typePages"></div>
 </main>
 <dialog id="reportDlg"><pre id="reportText"></pre><img id="reportImg" alt=""><div class="row"><button onclick="window.print()">Imprimir / PDF</button><button onclick="document.getElementById('reportDlg').close()">Fechar</button></div></dialog>
-<footer><img class="marca-footer" src="marca-iran.jpg" alt="Marca de Iran Vilacas"><p><b>Inspeção Industrial — Iran Vilacas</b> • Sistemas de Informação • Rio das Ostras/RJ</p><p>Dados salvos só no navegador (localStorage). Score é regra determinística explicável, não substitui inspeção certificada.</p><nav><a href="#sobre">Sobre</a> • <a href="#como-funciona">Como funciona</a> • <a href="#beneficios">Benefícios</a> • <a href="#faq">FAQ</a> • <a href="https://github.com/IranVilacas/inspecao-industrial-ia">GitHub</a></nav></footer>
+<footer><img class="marca-footer" src="marca-iran.jpg" alt="Marca de Iran Vilacas"><p><b>Inspeção Industrial — Iran Vilacas</b> • Sistemas de Informação • Rio das Ostras/RJ</p><p>Dados salvos só no navegador (localStorage). Score é regra determinística explicável, não substitui inspeção certificada.</p><nav><a href="#geral">Visão geral</a> • <a href="#equipamentos">Equipamentos</a> • <a href="#lp">LP</a> • <a href="#pm">PM</a> • <a href="#espessura">Espessura</a> • <a href="#solda">Solda</a> • <a href="#pintura">Pintura</a> • <a href="https://github.com/IranVilacas/inspecao-industrial-ia">GitHub</a></nav></footer>
 <script src="core.js"></script><script src="app.js"></script></body></html>

@@ -18,3 +18,21 @@ footer{text-align:center;opacity:.7;padding:24px;font-size:13px}ul{margin:0;padd
 .info{margin-top:16px}.info h2{margin-top:0}.info li{margin:6px 0}details{margin:8px 0}summary{cursor:pointer;font-weight:600}
 footer a{color:#67e8f9}.marca-footer{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid #22c55e}
 @media(max-width:560px){.marca{width:72px;height:72px}}
+
+/* Páginas por tipo de inspeção + avanço */
+#tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 5vw;background:#0d1830;border-bottom:1px solid #22385c;position:sticky;top:0;z-index:5}
+.tab{color:#cbd5e1;text-decoration:none;padding:9px 14px;border:1px solid #2b456b;border-radius:99px;font-size:14px;font-weight:600}
+.tab:hover{border-color:#22c55e}.tab.active{background:#0891b2;color:#fff;border-color:#0891b2}
+.hint{opacity:.8;margin:6px 0 0}.page-head h2{margin-top:0}
+.sum{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px}.sum .wide{flex-basis:100%}
+.type-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.type-card{display:block;background:#0b1220;border:1px solid #22385c;border-radius:12px;padding:16px;color:#e8eef7;text-decoration:none}
+.type-card:hover{border-color:#22c55e}.type-card b{display:block;margin:6px 0 4px}.type-card small{opacity:.8}
+.type-icon{font-size:28px}
+.progress-line{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.progress-bar i{background:linear-gradient(90deg,#0891b2,#22c55e)}
+.advance{display:flex;align-items:center;gap:10px;margin:4px 0}.advance input{flex:1;padding:0}
+.badge.Concluída{background:#16a34a}.badge.Andamento{background:#ca8a04}.badge.NaoIniciada{background:#475569}
+.badge.result-Aprovado{background:#16a34a}.badge.result-Reprovado{background:#dc2626}
+.badge.result-Observação{background:#ca8a04}.badge.result-Pendente{background:#475569}
+@media print{#tabs,.type-search,.advance{display:none}}

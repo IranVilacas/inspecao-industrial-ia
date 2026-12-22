@@ -2,7 +2,7 @@
 
 ![Marca de Iran Vilacas](marca-iran.jpg)
 
-Projeto de portfólio (Sistemas de Informação) que une experiência offshore/inspeção de pintura com desenvolvimento web: cadastro de equipamentos e inspeções, foto, score de risco de corrosão, alertas, dashboard e laudo imprimível (PDF pelo navegador).
+Projeto de portfólio (Sistemas de Informação) que une experiência offshore/inspeção de pintura com desenvolvimento web. Uma página para cada tipo de inspeção — **Equipamentos**, **Líquido Penetrante (LP)**, **Partícula Magnética (PM)**, **Medição de Espessura**, **Ensaio Visual de Solda** e **Pintura** — cada uma com formulário próprio, data de início, avanço (%) e status, além de foto, score de risco de corrosão, alertas, dashboard e laudo imprimível (PDF pelo navegador).
 
 Site: https://iranvilacas.github.io/inspecao-industrial-ia/
 
@@ -10,10 +10,10 @@ Site: https://iranvilacas.github.io/inspecao-industrial-ia/
 Centraliza equipamentos, fotos, observações de campo e laudos, ajudando a priorizar manutenção pelo risco.
 
 ## Como funciona
-1. Cadastre o equipamento (nome/tag, tipo, local, ambiente).
-2. Registre corrosão, espessura restante, idade, revestimento, foto e observações.
-3. Receba o score de risco (0–100) por regra transparente e explicável.
-4. Priorize pelos alertas alto/crítico e gere o laudo em PDF.
+1. Escolha o tipo de inspeção nas abas (visão geral + 6 tipos).
+2. Cadastre com os campos daquele ensaio (ex.: método/revelador no LP, técnica/partícula no PM, nominal × medida na espessura com perda calculada, processo/defeitos na solda, DFT/aderência na pintura), data de **início** e **avanço inicial**.
+3. Atualize o avanço pelo controle deslizante na lista: 0% = não iniciada, 1–99% = em andamento, 100% = concluída.
+4. Acompanhe avanço médio por tipo na visão geral, priorize pelos alertas alto/crítico e gere o laudo em PDF.
 
 ## Benefícios
 Dashboard de críticos, histórico com foto, priorização por risco, laudo padronizado e uso no celular em campo.
@@ -33,6 +33,6 @@ Abra `index.html` ou sirva a pasta: `python3 -m http.server 8000`. Sem build, se
 - Não substitui inspeção certificada; é ferramenta de triagem/priorização.
 
 ## Testes
-`node tests/core.test.js` — 6 verificações da lógica de risco/alertas/laudo.
+`node tests/core.test.js` — 24 verificações: risco/alertas/laudo, avanço/status, perda de espessura e resumos por tipo/geral.
 
 Autor: Iran Vilacas de Oliveira Barros Junior — Rio das Ostras/RJ.
