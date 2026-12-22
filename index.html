@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inspeção Industrial com IA — Iran Vilacas</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div><h1>🏭 Inspeção Industrial <span>com IA</span></h1><p>Equipamentos • fotos • laudos • alertas de corrosão — protótipo de portfólio (IA simulada e transparente)</p></div>
+<title>Inspeção Industrial — Iran Vilacas</title><link rel="icon" href="marca-iran.jpg"><meta name="description" content="Inspeção Industrial de Iran Vilacas: equipamentos, fotos, laudos e alertas de corrosão."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><img class="marca" src="marca-iran.jpg" alt="Marca de Iran Vilacas — personagem cyberpunk de óculos verdes"><div><h1>🏭 Inspeção Industrial</h1><p class="marca-nome">Iran Vilacas</p><p>Equipamentos • fotos • laudos • alertas de corrosão — protótipo de portfólio</p></div></div>
 <button id="printBtn">🖨️ Relatório geral</button></header>
 <main>
 <section class="kpis" id="kpis"></section>
@@ -22,7 +22,15 @@
 <div class="card"><h2>Equipamentos inspecionados</h2>
 <input id="search" placeholder="Buscar por nome, tipo ou local...">
 <div id="list"></div></div>
-</div></section></main>
+</div></section><section class="card info" id="sobre"><h2>Sobre o projeto</h2><p>Plataforma criada por <b>Iran Vilacas</b>, unindo experiência offshore e de inspeção de pintura com Sistemas de Informação. Centraliza equipamentos, fotos de inspeção, observações de campo e laudos, ajudando a priorizar o que precisa de manutenção primeiro.</p></section>
+<section class="card info" id="como-funciona"><h2>Como funciona</h2><ol><li><b>Cadastre</b> o equipamento (nome/tag, tipo, local e ambiente).</li><li><b>Registre</b> corrosão observada, espessura restante, idade, revestimento, foto e observações.</li><li><b>Receba o score de risco</b> (0–100) calculado por regra transparente e explicável.</li><li><b>Priorize</b> pelos alertas alto/crítico e gere o laudo imprimível em PDF.</li></ol></section>
+<section class="card info" id="beneficios"><h2>Benefícios</h2><ul><li>Visão rápida dos equipamentos críticos no dashboard.</li><li>Histórico organizado com foto e observações de cada inspeção.</li><li>Priorização de manutenção por risco, não por achismo.</li><li>Laudo padronizado, pronto para imprimir ou salvar em PDF.</li><li>Funciona no celular e no computador, sem instalar nada.</li></ul></section>
+<section class="card info" id="faq"><h2>Perguntas frequentes</h2>
+<details><summary>O score substitui uma inspeção certificada?</summary><p>Não. É uma ferramenta de triagem e priorização. Inspeções oficiais seguem normas e profissionais certificados.</p></details>
+<details><summary>Como o score é calculado?</summary><p>Por regra determinística e auditável: corrosão observada, perda de espessura, idade, ambiente (offshore/químico) e estado do revestimento.</p></details>
+<details><summary>Onde ficam meus dados?</summary><p>Só no seu navegador (localStorage). Nada é enviado para servidor nesta versão.</p></details>
+<details><summary>Posso usar no celular em campo?</summary><p>Sim, o layout é responsivo e aceita foto tirada na hora.</p></details></section>
+</main>
 <dialog id="reportDlg"><pre id="reportText"></pre><img id="reportImg" alt=""><div class="row"><button onclick="window.print()">Imprimir / PDF</button><button onclick="document.getElementById('reportDlg').close()">Fechar</button></div></dialog>
-<footer>Projeto original de Iran Vilacas — Sistemas de Informação. Dados salvos só no navegador (localStorage). Score é regra determinística explicável, não substitui inspeção certificada.</footer>
+<footer><img class="marca-footer" src="marca-iran.jpg" alt="Marca de Iran Vilacas"><p><b>Inspeção Industrial — Iran Vilacas</b> • Sistemas de Informação • Rio das Ostras/RJ</p><p>Dados salvos só no navegador (localStorage). Score é regra determinística explicável, não substitui inspeção certificada.</p><nav><a href="#sobre">Sobre</a> • <a href="#como-funciona">Como funciona</a> • <a href="#beneficios">Benefícios</a> • <a href="#faq">FAQ</a> • <a href="https://github.com/IranVilacas/inspecao-industrial-ia">GitHub</a></nav></footer>
 <script src="core.js"></script><script src="app.js"></script></body></html>

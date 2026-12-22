@@ -1,18 +1,36 @@
-# Inspeção Industrial com IA — Iran Vilacas
+# Inspeção Industrial — Iran Vilacas
+
+![Marca de Iran Vilacas](marca-iran.jpg)
 
 Projeto de portfólio (Sistemas de Informação) que une experiência offshore/inspeção de pintura com desenvolvimento web: cadastro de equipamentos e inspeções, foto, score de risco de corrosão, alertas, dashboard e laudo imprimível (PDF pelo navegador).
 
+Site: https://iranvilacas.github.io/inspecao-industrial-ia/
+
+## Sobre
+Centraliza equipamentos, fotos, observações de campo e laudos, ajudando a priorizar manutenção pelo risco.
+
+## Como funciona
+1. Cadastre o equipamento (nome/tag, tipo, local, ambiente).
+2. Registre corrosão, espessura restante, idade, revestimento, foto e observações.
+3. Receba o score de risco (0–100) por regra transparente e explicável.
+4. Priorize pelos alertas alto/crítico e gere o laudo em PDF.
+
+## Benefícios
+Dashboard de críticos, histórico com foto, priorização por risco, laudo padronizado e uso no celular em campo.
+
+## FAQ
+- **Substitui inspeção certificada?** Não; é triagem/priorização.
+- **Como o score é calculado?** Regra determinística auditável em `core.js`.
+- **Onde ficam os dados?** Só no navegador (localStorage).
+
 ## Como rodar
-Abra `index.html` no navegador ou sirva a pasta: `python3 -m http.server 8000`. Sem build, sem dependências. Dados ficam no `localStorage` do navegador.
+Abra `index.html` ou sirva a pasta: `python3 -m http.server 8000`. Sem build, sem dependências.
 
 ## Como explicar em entrevista (honesto)
-- A "IA" é **simulada e transparente**: um score determinístico e explicável em `core.js` (corrosão observada, perda de espessura, idade, ambiente offshore/químico e estado do revestimento), não um modelo treinado. Isso é proposital: dá para auditar cada ponto do score.
-- A lógica pura fica separada da interface (`core.js` × `app.js`), por isso é testável em Node sem navegador: `node tests/core.test.js`.
-- Próximos passos reais: API (Java/Spring Boot ou Node) + banco, autenticação, upload de fotos em storage, e aí sim um modelo de visão computacional para classificar corrosão a partir da foto, validado com inspetores.
-- Não substitui inspeção certificada (ex.: NR-13, SNQC/ABRACO); é ferramenta de triagem/priorização.
-
-## Funcionalidades
-Dashboard com KPIs, alertas alto/crítico ordenados por score, busca, cadastro com foto (preview), laudo por equipamento, relatório geral imprimível, layout responsivo (celular/desktop).
+- Score determinístico e explicável em `core.js` (corrosão, perda de espessura, idade, ambiente offshore/químico, revestimento) — dá para auditar cada ponto.
+- Lógica pura separada da interface (`core.js` × `app.js`), testável em Node: `node tests/core.test.js`.
+- Próximos passos: API (Java/Spring Boot ou Node) + banco, autenticação e upload de fotos em storage.
+- Não substitui inspeção certificada; é ferramenta de triagem/priorização.
 
 ## Testes
 `node tests/core.test.js` — 6 verificações da lógica de risco/alertas/laudo.

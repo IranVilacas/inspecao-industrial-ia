@@ -1,4 +1,4 @@
-// Lógica pura (testável) — "IA" simulada e transparente: score determinístico, sem modelo real.
+// Lógica pura (testável): score de risco determinístico e transparente.
 (function (root) {
   function riskScore(e) {
     var score = 0;
@@ -34,7 +34,7 @@
     var s = riskScore(e), r = riskLevel(s);
     return ['LAUDO DE INSPEÇÃO — ' + e.name, 'Data: ' + dateStr, 'Local: ' + e.location,
       'Tipo: ' + e.type + ' | Ambiente: ' + e.environment, 'Corrosão (0-10): ' + e.corrosion,
-      'Espessura restante (%): ' + e.thickness, 'Score de risco (IA simulada): ' + s + '/100 — ' + r.label,
+      'Espessura restante (%): ' + e.thickness, 'Score de risco: ' + s + '/100 — ' + r.label,
       'Recomendação: ' + r.action, 'Observações: ' + (e.notes || '—')].join('\n');
   }
   var api = { riskScore: riskScore, riskLevel: riskLevel, alerts: alerts, summary: summary, reportText: reportText };
