@@ -42,3 +42,13 @@ footer a{color:#67e8f9}.marca-footer{width:64px;height:64px;object-fit:cover;bor
 .badge.result-Aprovado{background:#16a34a}.badge.result-Reprovado{background:#dc2626}
 .badge.result-Observação{background:#ca8a04}.badge.result-Pendente{background:#475569}
 @media print{#tabs,.type-search,.advance{display:none}}
+
+/* Melhorias: pintura completa, relatório, NC e backup */
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #2b456b}
+.thumbs.large img{width:160px;height:160px}
+form h3{margin:18px 0 4px;color:#67e8f9}
+.import-label{display:inline-block;padding:11px 16px;border-radius:9px;background:#164e63;color:#fff;cursor:pointer;font-weight:600;margin:0}
+.import-label input{display:none}
+dialog pre{white-space:pre-wrap;word-break:break-word}
+@media print{#tabs,.type-search,.advance,#ncSearch{display:none}.thumbs img{width:140px;height:140px}}

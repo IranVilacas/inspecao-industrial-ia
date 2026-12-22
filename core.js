@@ -67,8 +67,91 @@
     Object.keys(byType || {}).forEach(function (k) { all = all.concat(byType[k] || []); });
     return typeSummary(all);
   }
+  // --- Pintura: DFT por demão e condições ambientais ---
+  function parseReadings(value) {
+    if (Array.isArray(value)) return value.map(Number).filter(function (n) { return isFinite(n) && n >= 0; });
+    return String(value == null ? '' : value).split(/[\s;]+/).filter(Boolean)
+      .map(function (s) { return Number(String(s).replace(',', '.')); })
+      .filter(function (n) { return isFinite(n) && n >= 0; });
+  }
+  function dftStats(value) {
+    var readings = parseReadings(value);
+    if (!readings.length) return { count: 0, min: null, max: null, avg: null, readings: [] };
+    var sum = readings.reduce(function (a, b) { return a + b; }, 0);
+    return { count: readings.length, min: Math.min.apply(null, readings),
+      max: Math.max.apply(null, readings), avg: Math.round(sum / readings.length * 10) / 10,
+      readings: readings };
+  }
+  function dftByCoat(record) {
+    var r = record || {};
+    return [
+      { coat: 'Primer', stats: dftStats(r.dftPrimer) },
+      { coat: 'Intermediária', stats: dftStats(r.dftIntermediate) },
+      { coat: 'Acabamento', stats: dftStats(r.dftFinish) },
+      { coat: 'Total/legado', stats: dftStats(r.dftTotal != null ? r.dftTotal : r.dft) }
+    ].filter(function (x) { return x.stats.count > 0; });
+  }
+  function environmentSummary(record) {
+    var r = record || {}, steel = Number(r.steelTemp), dew = Number(r.dewPoint);
+    if (!isFinite(steel) || !isFinite(dew)) return { spread: null, condensationRisk: null };
+    var spread = Math.round((steel - dew) * 10) / 10;
+    return { spread: spread, condensationRisk: steel <= dew };
+  }
+  // --- Não conformidades ---
+  function ncSummary(list, todayStr) {
+    var items = list || [], today = todayStr || new Date().toISOString().slice(0, 10);
+    var closed = items.filter(function (x) { return x.status === 'Encerrada'; }).length;
+    var openItems = items.filter(function (x) { return x.status !== 'Encerrada'; });
+    return { total: items.length, open: openItems.length, closed: closed,
+      overdue: openItems.filter(function (x) { return x.deadline && x.deadline < today; }).length };
+  }
+  // --- Backup JSON (exportar/importar) ---
+  function makeBackup(data, exportedAt) {
+    var d = data || {};
+    return { app: 'inspecao-industrial', version: 2,
+      exportedAt: exportedAt || new Date().toISOString(),
+      equipments: d.equipments || [], records: d.records || {},
+      nonconformities: d.nonconformities || [] };
+  }
+  function parseBackup(input) {
+    var data = typeof input === 'string' ? JSON.parse(input) : input;
+    if (!data || data.app !== 'inspecao-industrial') throw new Error('Arquivo não é um backup da Inspeção Industrial.');
+    if (!Array.isArray(data.equipments) || !data.records || typeof data.records !== 'object' || Array.isArray(data.records)) {
+      throw new Error('Backup inválido: faltam equipamentos/registros.');
+    }
+    Object.keys(data.records).forEach(function (k) {
+      if (!Array.isArray(data.records[k])) throw new Error('Backup inválido: registros de ' + k + '.');
+    });
+    return { equipments: data.equipments, records: data.records,
+      nonconformities: Array.isArray(data.nonconformities) ? data.nonconformities : [] };
+  }
+  // --- Relatório técnico estruturado ---
+  function technicalReportText(opts) {
+    var o = opts || {}, r = o.record || {};
+    var lines = ['RELATÓRIO TÉCNICO — ' + String(o.typeTitle || 'Inspeção').toUpperCase(),
+      'Data do relatório: ' + (o.dateStr || '—'),
+      'Identificação: ' + (r.title || r.name || '—'),
+      'TAG: ' + (r.tag || r.name || '—') + ' | Local: ' + (r.location || '—'),
+      'Início: ' + (o.startDateStr || r.startDate || '—') + ' | Avanço: ' + clampProgress(r.progress) + '% (' + progressStatus(r.progress) + ')',
+      'Resultado: ' + (r.result || 'Pendente'),
+      '', 'RESPONSÁVEIS E RASTREABILIDADE',
+      'Inspetor: ' + (r.inspector || r.responsible || '—'),
+      'Qualificação do inspetor: ' + (r.qualification || '—'),
+      'Procedimento: ' + (r.procedure || '—'),
+      'Critérios de aceitação: ' + (r.acceptanceCriteria || r.criterion || '—'),
+      'Solicitou: ' + (r.requestedBy || '—') + ' | Executou: ' + (r.executedBy || r.responsible || '—'),
+      'Verificou: ' + (r.verifiedBy || '—') + ' | Aprovou: ' + (r.approvedBy || '—')];
+    if (o.details && o.details.length) { lines.push('', 'RESULTADOS / EVIDÊNCIAS'); lines.push.apply(lines, o.details); }
+    lines.push('', 'CONCLUSÃO TÉCNICA', r.conclusion || '—',
+      '', 'Observações: ' + (r.notes || '—'),
+      'Nota: relatório de apoio; não substitui procedimento, norma nem profissional certificado.');
+    return lines.join('\n');
+  }
   var api = { riskScore: riskScore, riskLevel: riskLevel, alerts: alerts, summary: summary, reportText: reportText,
     clampProgress: clampProgress, progressStatus: progressStatus, thicknessLoss: thicknessLoss,
-    typeSummary: typeSummary, overallProgress: overallProgress };
+    typeSummary: typeSummary, overallProgress: overallProgress,
+    parseReadings: parseReadings, dftStats: dftStats, dftByCoat: dftByCoat,
+    environmentSummary: environmentSummary, ncSummary: ncSummary,
+    makeBackup: makeBackup, parseBackup: parseBackup, technicalReportText: technicalReportText };
   if (typeof module !== 'undefined') module.exports = api; else root.InspecaoCore = api;
 })(typeof window !== 'undefined' ? window : this);

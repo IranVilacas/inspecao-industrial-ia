@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inspeção Industrial — Iran Vilacas</title><link rel="icon" href="marca-iran.jpg"><meta name="description" content="Inspeção Industrial de Iran Vilacas: equipamentos, líquido penetrante, partícula magnética, medição de espessura, ultrassom, ensaio visual de solda e pintura, com início, avanço e laudos."><link rel="stylesheet" href="style.css?v=8"></head><body>
+<title>Inspeção Industrial — Iran Vilacas</title><link rel="icon" href="marca-iran.jpg"><meta name="description" content="Inspeção Industrial de Iran Vilacas: equipamentos, líquido penetrante, partícula magnética, medição de espessura, ultrassom, ensaio visual de solda e pintura, com início, avanço e laudos."><link rel="stylesheet" href="style.css?v=9"></head><body>
 <header><div class="brand"><img class="marca" src="marca-iran.jpg" alt="Marca de Iran Vilacas — personagem cyberpunk de óculos verdes"><div><h1>🏭 Inspeção Industrial</h1><p class="marca-nome">Iran Vilacas</p><p>Equipamentos • LP • PM • espessura • ultrassom • solda • pintura — início, avanço e laudos</p></div></div>
 <button id="printBtn">🖨️ Relatório geral</button></header>
 <nav id="tabs" aria-label="Tipos de inspeção">
@@ -11,14 +11,20 @@
 <section class="page" id="page-geral">
 <section class="kpis" id="kpis"></section>
 <div class="card"><h2>📊 Avanço por tipo de inspeção</h2><p class="hint">Toque num cartão para abrir a página daquele ensaio, cadastrar e acompanhar início e avanço.</p><div id="typeCards" class="type-cards"></div></div>
-<div class="card" style="margin-top:16px"><h2>⚠️ Alertas de corrosão (equipamentos)</h2><ul id="alerts"></ul></div>
+<div class="card" style="margin-top:16px"><h2>⚠️ Alertas de corrosão (equipamentos)</h2><ul id="alerts"></ul>
+<p class="hint">Não conformidades: <a href="#naoconformidades">abrir painel (abertas, encerradas, responsáveis e prazos) →</a></p></div>
+<div class="card" style="margin-top:16px"><h2>💾 Backup dos dados (JSON)</h2>
+<p class="hint">Os dados ficam no navegador. Exporte o backup regularmente e importe em outro aparelho/navegador para restaurar equipamentos, inspeções e não conformidades.</p>
+<div class="row"><button id="exportBtn" type="button">⬇️ Exportar backup JSON</button>
+<label class="import-label">⬆️ Importar backup JSON<input id="importFile" type="file" accept="application/json,.json"></label></div>
+<p id="backupMsg" class="hint" role="status"></p></div>
 <section class="card info" id="sobre"><h2>Sobre o projeto</h2><p>Plataforma criada por <b>Iran Vilacas</b>, unindo experiência offshore e de inspeção de pintura com Sistemas de Informação. Cada tipo de ensaio tem sua página: <b>Inspeção de Equipamentos</b>, <b>Líquido Penetrante (LP)</b>, <b>Partícula Magnética (PM)</b>, <b>Medição de Espessura</b>, <b>Ultrassom</b>, <b>Ensaio Visual de Solda</b> e <b>Pintura</b> — com formulário próprio, data de início, avanço em % e status.</p></section>
 <section class="card info" id="como-funciona"><h2>Como funciona</h2><ol><li><b>Escolha o tipo</b> de inspeção no menu acima — ele recolhe ao clicar; para ver de novo, clique no botão “Selecionar inspeção”.</li><li><b>Cadastre</b> com os campos daquele ensaio, data de <b>início</b> e <b>avanço inicial</b>.</li><li><b>Atualize o avanço</b> pelo controle deslizante na lista: 0% = não iniciada, 1–99% = em andamento, 100% = concluída.</li><li><b>Acompanhe</b> o avanço médio por tipo na visão geral e gere laudos/relatório em PDF.</li></ol></section>
 <section class="card info" id="beneficios"><h2>Benefícios</h2><ul><li>Uma página para cada ensaio, sem misturar registros.</li><li>Início e avanço visíveis: sabe o que começou, o que está andando e o que concluiu.</li><li>Score de risco de corrosão e alertas nos equipamentos.</li><li>Laudo padronizado, pronto para imprimir ou salvar em PDF.</li><li>Funciona no celular e no computador, sem instalar nada.</li></ul></section>
 <section class="card info" id="faq"><h2>Perguntas frequentes</h2>
 <details><summary>O score substitui uma inspeção certificada?</summary><p>Não. É uma ferramenta de triagem e priorização. Inspeções oficiais seguem normas e profissionais certificados.</p></details>
 <details><summary>Como o status é definido?</summary><p>Pelo avanço: 0% não iniciada, 1–99% em andamento, 100% concluída.</p></details>
-<details><summary>Onde ficam meus dados?</summary><p>Só no seu navegador (localStorage). Nada é enviado para servidor nesta versão.</p></details>
+<details><summary>Onde ficam meus dados?</summary><p>No seu navegador (localStorage). Use Exportar/Importar backup JSON na visão geral para guardar uma cópia e restaurar em outro aparelho.</p></details>
 <details><summary>Posso usar no celular em campo?</summary><p>Sim, o layout é responsivo e aceita foto tirada na hora.</p></details></section>
 </section>
 
@@ -37,6 +43,16 @@
 <label>Espessura restante (%)<input name="thickness" type="number" min="10" max="100" value="85" required></label>
 <label>Idade (anos)<input name="ageYears" type="number" min="0" max="60" value="5" required></label>
 <label>Revestimento<select name="coating"><option value="integro">Íntegro</option><option value="danificado">Danificado</option></select></label>
+<h3>Relatório técnico e responsáveis</h3>
+<label>Inspetor<input name="inspector" value="Iran Vilacas"></label>
+<label>Qualificação do inspetor<input name="qualification" placeholder="Qualificação aplicável"></label>
+<label>Procedimento<input name="procedure" placeholder="Procedimento aplicável"></label>
+<label>Critérios de aceitação<textarea name="acceptanceCriteria" placeholder="Critérios da especificação/procedimento"></textarea></label>
+<label>Solicitou<input name="requestedBy"></label>
+<label>Executou<input name="executedBy" value="Iran Vilacas"></label>
+<label>Verificou<input name="verifiedBy"></label>
+<label>Aprovou<input name="approvedBy"></label>
+<label>Conclusão técnica<textarea name="conclusion"></textarea></label>
 <label>Foto da inspeção<input name="photo" type="file" accept="image/*"></label>
 <label>Observações<textarea name="notes" placeholder="Ex.: pitting localizado, pintura descascando..."></textarea></label>
 <button class="primary">Analisar e salvar</button></form>
@@ -47,6 +63,27 @@
 
 <!-- Páginas dos demais ensaios são geradas pelo app.js a partir da configuração de cada tipo -->
 <div id="typePages"></div>
+
+<!-- NÃO CONFORMIDADES -->
+<section class="page" id="page-naoconformidades" hidden>
+<div class="card page-head"><h2>⚠️ Não conformidades</h2><p class="hint">Painel de ações corretivas: abertas, encerradas e vencidas, com responsável, prazo, ação, comprovação e aprovação do encerramento.</p></div>
+<section class="kpis" id="ncKpis" style="margin-top:16px"></section>
+<section class="grid">
+<form id="ncForm" class="card"><h2>Nova não conformidade</h2>
+<label>Título<input name="title" required placeholder="Ex.: Retoque de pintura — T-204"></label>
+<label>TAG / inspeção relacionada<input name="related" placeholder="Ex.: T-204 / Pintura"></label>
+<label>Classificação<select name="classification"><option>Crítica</option><option>Maior</option><option>Menor</option><option>Observação</option></select></label>
+<label>Descrição<textarea name="description" required></textarea></label>
+<label>Responsável<input name="responsible" value="Iran Vilacas" required></label>
+<label>Prazo<input name="deadline" type="date" required></label>
+<label>Ação corretiva<textarea name="action" required></textarea></label>
+<label>Status<select name="status"><option>Aberta</option><option>Encerrada</option></select></label>
+<label>Foto de evidência<input name="photo" type="file" accept="image/*"></label>
+<label>Comprovação de conclusão<input name="closureProof" placeholder="Ex.: foto/laudo após correção"></label>
+<label>Aprovação do encerramento<input name="closureApproval" placeholder="Quem aprovou o encerramento"></label>
+<button class="primary">Salvar não conformidade</button></form>
+<div class="card"><h2>Registros</h2><input id="ncSearch" placeholder="Buscar por título, TAG, responsável ou status..."><div id="ncList"></div></div>
+</section></section>
 
 <!-- INFORMAÇÕES -->
 <section class="page" id="page-informacoes" hidden>
@@ -83,6 +120,6 @@
 <p><b>Limitações:</b> exige superfície e geometria adequadas, calibração e inspetor qualificado para interpretar os sinais.</p></section>
 </section>
 </main>
-<dialog id="reportDlg"><pre id="reportText"></pre><img id="reportImg" alt=""><div class="row"><button onclick="window.print()">Imprimir / PDF</button><button onclick="document.getElementById('reportDlg').close()">Fechar</button></div></dialog>
-<footer><img class="marca-footer" src="marca-iran.jpg" alt="Marca de Iran Vilacas"><p><b>Inspeção Industrial — Iran Vilacas</b> • Sistemas de Informação • Rio das Ostras/RJ</p><p>Dados salvos só no navegador (localStorage). Score é regra determinística explicável, não substitui inspeção certificada.</p><nav><a href="#geral">Visão geral</a> • <a href="#equipamentos">Equipamentos</a> • <a href="#lp">LP</a> • <a href="#pm">PM</a> • <a href="#espessura">Espessura</a> • <a href="#ultrassom">Ultrassom</a> • <a href="#solda">Solda</a> • <a href="#pintura">Pintura</a> • <a href="#informacoes">Informações</a> • <a href="https://github.com/IranVilacas/inspecao-industrial-ia">GitHub</a></nav></footer>
-<script src="core.js?v=8"></script><script src="app.js?v=8"></script></body></html>
+<dialog id="reportDlg"><pre id="reportText"></pre><img id="reportImg" alt=""><div id="reportPhotos" class="thumbs large"></div><div class="row"><button onclick="window.print()">Imprimir / PDF</button><button onclick="document.getElementById('reportDlg').close()">Fechar</button></div></dialog>
+<footer><img class="marca-footer" src="marca-iran.jpg" alt="Marca de Iran Vilacas"><p><b>Inspeção Industrial — Iran Vilacas</b> • Sistemas de Informação • Rio das Ostras/RJ</p><p>Dados salvos no navegador (localStorage), com exportação/importação de backup JSON na visão geral. Score é regra determinística explicável, não substitui inspeção certificada.</p><nav><a href="#geral">Visão geral</a> • <a href="#equipamentos">Equipamentos</a> • <a href="#lp">LP</a> • <a href="#pm">PM</a> • <a href="#espessura">Espessura</a> • <a href="#ultrassom">Ultrassom</a> • <a href="#solda">Solda</a> • <a href="#pintura">Pintura</a> • <a href="#naoconformidades">Não conformidades</a> • <a href="#informacoes">Informações</a> • <a href="https://github.com/IranVilacas/inspecao-industrial-ia">GitHub</a></nav></footer>
+<script src="core.js?v=9"></script><script src="app.js?v=9"></script></body></html>

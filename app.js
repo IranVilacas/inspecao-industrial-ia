@@ -49,13 +49,38 @@ const TYPES = [
      {name:'defects', label:'Defeitos observados', placeholder:'Ex.: mordedura leve, respingos, sem trinca'},
      {name:'criterion', label:'Critério / norma de referência', placeholder:'Ex.: AWS D1.1 / procedimento interno'}]},
  { id:'pintura', icon:'🎨', label:'Pintura', title:'Inspeção de Pintura',
-   desc:'Preparação de superfície, sistema de pintura, espessura de filme seco (DFT), aderência e estado do revestimento.',
+   desc:'Identificação, sistema por demão/lote, preparação, rugosidade, condições ambientais, DFT com várias leituras por demão, aderência, sais, inspeção visual e fotos.',
    fields:[
-     {name:'substrate', label:'Substrato / área', required:true, placeholder:'Ex.: Costado do tanque T-204 — lado norte'},
-     {name:'system', label:'Sistema de pintura', placeholder:'Ex.: Epóxi 2 demãos + PU acabamento'},
-     {name:'dft', label:'DFT medido (µm)', type:'number', min:0, value:280},
-     {name:'adhesion', label:'Aderência', type:'select', options:['Boa','Regular','Ruim','Não testada']},
-     {name:'coatingState', label:'Estado do revestimento', type:'select', options:['Íntegro','Descascando','Bolhas','Corrosão sob filme']}]}
+     {name:'tag', label:'TAG do equipamento', required:true, placeholder:'Ex.: T-204'},
+     {name:'areaModule', label:'Área / módulo / convés', placeholder:'Ex.: Terminal — área de tanques'},
+     {name:'substrate', label:'Substrato / área inspecionada', required:true, placeholder:'Ex.: Costado do tanque T-204 — lado norte'},
+     {name:'primerProduct', label:'Primer — produto', placeholder:'Ex.: Epóxi rico em zinco'},
+     {name:'primerBatch', label:'Primer — lote', placeholder:'Lote do primer'},
+     {name:'intermediateProduct', label:'Intermediária — produto', placeholder:'Ex.: Epóxi high build'},
+     {name:'intermediateBatch', label:'Intermediária — lote', placeholder:'Lote da intermediária'},
+     {name:'finishProduct', label:'Acabamento — produto', placeholder:'Ex.: Poliuretano (PU)'},
+     {name:'finishBatch', label:'Acabamento — lote', placeholder:'Lote do acabamento'},
+     {name:'surfacePrep', label:'Preparação da superfície — método', type:'select', options:['Jateamento abrasivo','Hidrojateamento','Ferramenta mecânica','Ferramenta manual','Limpeza com solvente','Outro']},
+     {name:'cleanlinessGrade', label:'Grau de limpeza', placeholder:'Ex.: Sa 2½ / St 3 (conforme procedimento)'},
+     {name:'surfaceCondition', label:'Condição antes da aplicação', placeholder:'Ex.: Sem óleo; oxidação leve localizada'},
+     {name:'roughness', label:'Perfil de rugosidade (µm)', type:'number', min:0, step:'1'},
+     {name:'roughnessMethod', label:'Rugosidade — método', placeholder:'Ex.: Fita réplica / rugosímetro'},
+     {name:'ambientTemp', label:'Temperatura ambiente (°C)', type:'number', step:'0.1'},
+     {name:'steelTemp', label:'Temperatura do aço (°C)', type:'number', step:'0.1'},
+     {name:'humidity', label:'Umidade relativa (%)', type:'number', min:0, max:100, step:'0.1'},
+     {name:'dewPoint', label:'Ponto de orvalho (°C)', type:'number', step:'0.1'},
+     {name:'dftPrimer', label:'DFT primer — leituras (µm, separadas por espaço)', placeholder:'Ex.: 72 78 75 80'},
+     {name:'dftIntermediate', label:'DFT intermediária — leituras (µm)', placeholder:'Ex.: 118 125 121 130'},
+     {name:'dftFinish', label:'DFT acabamento — leituras (µm)', placeholder:'Ex.: 48 52 50 55'},
+     {name:'dftTotal', label:'DFT total — leituras (µm)', placeholder:'Ex.: 245 258 252 261'},
+     {name:'dftSpec', label:'DFT especificado / critério do projeto', placeholder:'Ex.: Total mínimo conforme especificação do projeto'},
+     {name:'adhesionMethod', label:'Aderência — método', placeholder:'Ex.: Pull-off / corte em X'},
+     {name:'adhesion', label:'Aderência — resultado', placeholder:'Ex.: valor/unidade ou Boa/Regular/Ruim'},
+     {name:'adhesionCriterion', label:'Aderência — critério aplicável', placeholder:'Critério do procedimento/especificação'},
+     {name:'saltTest', label:'Contaminação por sais — ensaio', placeholder:'Ex.: Bresle / condutividade'},
+     {name:'saltResult', label:'Contaminação por sais — resultado', placeholder:'Resultado e unidade, quando aplicável'},
+     {name:'visualInspection', label:'Inspeção visual (bolhas, descascamento, corrosão, poros, danos)', type:'textarea', placeholder:'Descreva descontinuidades encontradas ou ausência delas'},
+     {name:'coatingState', label:'Estado do revestimento', type:'select', options:['Íntegro','Descascando','Bolhas','Corrosão sob filme','Danos mecânicos']}]}
 ];
 const GENERIC = TYPES.filter(t => t.id !== 'equipamentos');
 
@@ -70,16 +95,22 @@ const seedRecords = {
  espessura:[{id:31,title:'Linha L-88 — ponto P3',location:'Área de processo',startDate:'2026-12-18',progress:80,result:'Observação',responsible:'Iran Vilacas',notes:'Repetir medição na próxima parada.',point:'Linha L-88 — ponto P3 (curva 90°)',nominal:12.7,measured:9.8,device:'Ultrassom 5 MHz, sonda dupla'}],
  ultrassom:[{id:61,title:'Junta J-15 — vaso V-101',location:'Plataforma — convés principal',startDate:'2026-12-22',progress:50,result:'Pendente',responsible:'Iran Vilacas',notes:'Varredura da metade superior concluída.',piece:'Junta J-15 — vaso V-101, solda circunferencial',technique:'Pulso-eco',probe:'Angular 60°, 4 MHz',couplant:'Gel',indications:'Sem indicações relevantes até o momento'}],
  solda:[{id:41,title:'Junta J-07 — vaso V-101',location:'Plataforma — convés principal',startDate:'2026-12-21',progress:30,result:'Pendente',responsible:'Iran Vilacas',notes:'Inspeção visual em andamento.',joint:'Junta J-07 — vaso V-101, costado',process:'Eletrodo revestido (SMAW)',defects:'Respingos e mordedura leve',criterion:'Procedimento interno'}],
- pintura:[{id:51,title:'Tanque T-204 — lado norte',location:'Terminal terrestre',startDate:'2026-12-12',progress:90,result:'Aprovado',responsible:'Iran Vilacas',notes:'Retoque pontual no rodapé.',substrate:'Costado do tanque T-204 — lado norte',system:'Epóxi 2 demãos + PU acabamento',dft:285,adhesion:'Boa',coatingState:'Íntegro'}]
+ pintura:[{id:51,title:'Tanque T-204 — lado norte',location:'Terminal terrestre',startDate:'2026-12-12',progress:90,result:'Aprovado',responsible:'Iran Vilacas',inspector:'Iran Vilacas',qualification:'Inspetor de Pintura Industrial',procedure:'Procedimento interno de pintura',acceptanceCriteria:'Especificação do projeto',conclusion:'Revestimento aprovado com retoque pontual no rodapé.',requestedBy:'Manutenção',executedBy:'Iran Vilacas',verifiedBy:'',approvedBy:'',notes:'Retoque pontual no rodapé.',tag:'T-204',areaModule:'Área de tanques',substrate:'Costado do tanque T-204 — lado norte',primerProduct:'Epóxi',primerBatch:'Exemplo',intermediateProduct:'Epóxi',intermediateBatch:'Exemplo',finishProduct:'PU',finishBatch:'Exemplo',surfacePrep:'Jateamento abrasivo',cleanlinessGrade:'Conforme procedimento',surfaceCondition:'Preparada',roughness:65,roughnessMethod:'Fita réplica',ambientTemp:28,steelTemp:30,humidity:72,dewPoint:22.5,dftPrimer:'72 78 75',dftIntermediate:'118 125 121',dftFinish:'48 52 50',dftTotal:'245 258 252',dftSpec:'Conforme especificação do projeto',adhesionMethod:'Pull-off',adhesion:'Boa',adhesionCriterion:'Procedimento aplicável',saltTest:'Bresle',saltResult:'Registrado em campo',visualInspection:'Sem bolhas; retoque no rodapé',coatingState:'Íntegro',photos:[]}]
 };
-let items, records;
+const seedNC=[
+ {id:71,title:'Retoque de pintura — rodapé T-204',related:'T-204 / Pintura',classification:'Menor',description:'Retoque pontual pendente no rodapé.',responsible:'Iran Vilacas',deadline:'2026-12-30',action:'Executar retoque e reinspecionar DFT/visual.',status:'Aberta',closureProof:'',closureApproval:'',photo:''},
+ {id:72,title:'Respingos junta J-07',related:'J-07 / Solda',classification:'Observação',description:'Respingos removidos.',responsible:'Iran Vilacas',deadline:'2026-12-21',action:'Limpeza e nova inspeção visual.',status:'Encerrada',closureProof:'Foto após limpeza',closureApproval:'Verificado em campo',photo:''}];
+let items, records, nonconformities;
 try { items = JSON.parse(localStorage.getItem('inspecaoIA')) || seedEquip; } catch (e) { items = seedEquip; }
 try { records = JSON.parse(localStorage.getItem('inspecaoRegistros')) || seedRecords; } catch (e) { records = seedRecords; }
+try { nonconformities = JSON.parse(localStorage.getItem('inspecaoNC')) || seedNC; } catch (e) { nonconformities = seedNC; }
+if (!Array.isArray(nonconformities)) nonconformities = seedNC;
 GENERIC.forEach(t => { if (!Array.isArray(records[t.id])) records[t.id] = []; });
 items.forEach(e => { if (e.progress == null) e.progress = 0; if (!e.startDate) e.startDate = hoje(); });
 function save() {
   try { localStorage.setItem('inspecaoIA', JSON.stringify(items)); } catch (e) {}
   try { localStorage.setItem('inspecaoRegistros', JSON.stringify(records)); } catch (e) {}
+  try { localStorage.setItem('inspecaoNC', JSON.stringify(nonconformities)); } catch (e) {}
 }
 
 /* ---------- Componentes de avanço ---------- */
@@ -106,7 +137,7 @@ function summaryLine(list) {
 }
 
 /* ---------- Navegação por páginas ---------- */
-const PAGES = [{ id:'geral', icon:'📊', label:'Visão geral' }, ...TYPES, { id:'informacoes', icon:'ℹ️', label:'Informações' }];
+const PAGES = [{ id:'geral', icon:'📊', label:'Visão geral' }, ...TYPES, { id:'naoconformidades', icon:'⚠️', label:'Não conformidades' }, { id:'informacoes', icon:'ℹ️', label:'Informações' }];
 $('#tabsList').innerHTML = PAGES.map(p =>
   `<a class="tab" data-page="${p.id}" href="#${p.id}">${p.icon} ${p.label}</a>`).join('');
 /* Menu de seleção recolhível: recolhe ao escolher uma inspeção
@@ -136,6 +167,7 @@ window.addEventListener('hashchange', () => { showPage(); setTabsOpen(false); })
 
 /* ---------- Páginas dos ensaios (LP, PM, espessura, solda, pintura) ---------- */
 function fieldHtml(f) {
+  if (f.type === 'textarea') return `<label>${f.label}<textarea name="${f.name}" placeholder="${esc(f.placeholder || '')}"></textarea></label>`;
   if (f.type === 'select') return `<label>${f.label}<select name="${f.name}">${f.options.map(o => `<option>${o}</option>`).join('')}</select></label>`;
   return `<label>${f.label}<input name="${f.name}" type="${f.type || 'text'}" ${f.required ? 'required' : ''}
     ${f.min != null ? `min="${f.min}"` : ''} ${f.step ? `step="${f.step}"` : ''}
@@ -152,7 +184,17 @@ $('#typePages').innerHTML = GENERIC.map(t => `
    <label>Data de início<input name="startDate" type="date" required value="${hoje()}"></label>
    <label>Avanço inicial (%)<input name="progress" type="range" min="0" max="100" step="5" value="0" oninput="this.nextElementSibling.textContent=this.value+'%'"><output>0%</output></label>
    <label>Resultado<select name="result"><option>Pendente</option><option>Aprovado</option><option>Observação</option><option>Reprovado</option></select></label>
-   <label>Responsável<input name="responsible" value="Iran Vilacas"></label>
+   <h3>Relatório técnico e responsáveis</h3>
+   <label>Inspetor<input name="inspector" value="Iran Vilacas"></label>
+   <label>Qualificação do inspetor<input name="qualification" placeholder="Ex.: Inspetor de Pintura Industrial"></label>
+   <label>Procedimento<input name="procedure" placeholder="Procedimento / instrução aplicável"></label>
+   <label>Critérios de aceitação<textarea name="acceptanceCriteria" placeholder="Critérios da especificação/procedimento (sem limite universal)"></textarea></label>
+   <label>Solicitou<input name="requestedBy" placeholder="Quem solicitou"></label>
+   <label>Executou<input name="executedBy" value="Iran Vilacas"></label>
+   <label>Verificou<input name="verifiedBy" placeholder="Quem verificou"></label>
+   <label>Aprovou<input name="approvedBy" placeholder="Quem aprovou"></label>
+   <label>Conclusão técnica<textarea name="conclusion" placeholder="Conclusão validada pelo inspetor"></textarea></label>
+   <label>Fotos (antes / durante / depois)<input name="photos" type="file" accept="image/*" multiple></label>
    <label>Observações<textarea name="notes" placeholder="Observações de campo..."></textarea></label>
    <button class="primary">Salvar inspeção</button></form>
   <div class="card"><h2>Inspeções — ${t.label}</h2>
@@ -167,6 +209,13 @@ function recordDetails(t, r) {
     return `<small><b>${f.label}:</b> ${esc(v)}</small>`;
   }).filter(Boolean);
   if (t.id === 'espessura') parts.push(`<small><b>Perda de espessura:</b> ${C.thicknessLoss(r.nominal, r.measured)}%</small>`);
+  if (t.id === 'pintura') {
+    C.dftByCoat(r).forEach(x => parts.push(`<small><b>DFT ${x.coat}:</b> mín ${x.stats.min} • máx ${x.stats.max} • média ${x.stats.avg} µm (${x.stats.count} leituras)</small>`));
+    const env = C.environmentSummary(r);
+    if (env.spread != null) parts.push(`<small><b>Aço − orvalho:</b> ${env.spread} °C${env.condensationRisk ? ' ⚠️ risco de condensação' : ''}</small>`);
+    if (r.system) parts.push(`<small><b>Sistema (legado):</b> ${esc(r.system)}</small>`);
+  }
+  if (r.inspector || r.responsible) parts.push(`<small><b>Inspetor:</b> ${esc(r.inspector || r.responsible)}${r.qualification ? ' — ' + esc(r.qualification) : ''}</small>`);
   return parts.join('<br>');
 }
 function renderType(t) {
@@ -176,9 +225,10 @@ function renderType(t) {
     .filter(r => (r.title + r.location + (r.result || '')).toLowerCase().includes(q))
     .map(r => `<article class="item"><div style="flex:1">
       <b>${esc(r.title)}</b> <span class="badge result-${esc(r.result)}">${esc(r.result || 'Pendente')}</span><br>
-      <small>${esc(r.location)} • Responsável: ${esc(r.responsible || '—')}</small><br>
+      <small>${esc(r.location)} • Executou: ${esc(r.executedBy || r.responsible || '—')}</small><br>
       ${recordDetails(t, r)}
       ${r.notes ? `<br><small>${esc(r.notes)}</small>` : ''}
+      ${r.photos && r.photos.length ? `<div class="thumbs">${r.photos.map(src => `<img src="${src}" alt="Foto da inspeção">`).join('')}</div>` : ''}
       ${progressBlock(t.id, r.id, r.progress, r.startDate)}
       <div class="row"><button onclick="laudoRegistro('${t.id}',${r.id})">📄 Laudo</button>
       <button onclick="removerRegistro('${t.id}',${r.id})">Excluir</button></div>
@@ -187,27 +237,50 @@ function renderType(t) {
 window.removerRegistro = (type, id) => { records[type] = records[type].filter(x => x.id !== id); save(); renderAll(); };
 window.laudoRegistro = (type, id) => {
   const t = TYPES.find(x => x.id === type), r = records[type].find(x => x.id === id);
-  const lines = [`LAUDO — ${t.title.toUpperCase()}`, `Identificação: ${r.title}`, `Local: ${r.location}`,
-    `Início: ${fmtData(r.startDate)} | Avanço: ${C.clampProgress(r.progress)}% (${C.progressStatus(r.progress)})`,
-    `Resultado: ${r.result || 'Pendente'} | Responsável: ${r.responsible || '—'}`];
-  t.fields.forEach(f => { if (r[f.name] !== '' && r[f.name] != null) lines.push(`${f.label}: ${r[f.name]}`); });
-  if (type === 'espessura') lines.push(`Perda de espessura: ${C.thicknessLoss(r.nominal, r.measured)}%`);
-  lines.push(`Observações: ${r.notes || '—'}`, `Data do laudo: ${new Date().toLocaleDateString('pt-BR')}`);
-  $('#reportText').textContent = lines.join('\n');
-  $('#reportImg').style.display = 'none';
+  const details = [];
+  t.fields.forEach(f => { if (r[f.name] !== '' && r[f.name] != null) details.push(`${f.label}: ${r[f.name]}`); });
+  if (type === 'espessura') details.push(`Perda de espessura: ${C.thicknessLoss(r.nominal, r.measured)}%`);
+  if (type === 'pintura') {
+    C.dftByCoat(r).forEach(x => details.push(`DFT ${x.coat}: mín ${x.stats.min} µm | máx ${x.stats.max} µm | média ${x.stats.avg} µm (${x.stats.count} leituras: ${x.stats.readings.join(', ')})`));
+    const env = C.environmentSummary(r);
+    if (env.spread != null) details.push(`Temperatura do aço − ponto de orvalho: ${env.spread} °C${env.condensationRisk ? ' — risco de condensação' : ''}`);
+    if (r.system) details.push(`Sistema (registro legado): ${r.system}`);
+  }
+  details.push(`Evidências fotográficas: ${(r.photos || []).length} foto(s) anexada(s)`);
+  $('#reportText').textContent = C.technicalReportText({ typeTitle: t.title, record: r,
+    dateStr: new Date().toLocaleDateString('pt-BR'), startDateStr: fmtData(r.startDate), details });
+  showReportPhotos(r.photos || []);
   $('#reportDlg').showModal();
 };
+function showReportPhotos(photos) {
+  const img = $('#reportImg'); img.style.display = 'none';
+  $('#reportPhotos').innerHTML = (photos || []).map(src => `<img src="${src}" alt="Evidência fotográfica">`).join('');
+}
+function readPhotos(fileList) {
+  const files = [...(fileList || [])].filter(f => f && f.size);
+  return Promise.all(files.map(f => new Promise(res => {
+    const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(''); r.readAsDataURL(f);
+  }))).then(list => list.filter(Boolean));
+}
 document.querySelectorAll('.type-form').forEach(form => {
   form.onsubmit = e => {
     e.preventDefault();
     const t = TYPES.find(x => x.id === form.dataset.type), f = new FormData(form);
     const r = { id: Date.now(), title: f.get('title'), location: f.get('location'),
       startDate: f.get('startDate') || hoje(), progress: C.clampProgress(f.get('progress')),
-      result: f.get('result'), responsible: f.get('responsible'), notes: f.get('notes') };
-    t.fields.forEach(fd => { r[fd.name] = fd.type === 'number' ? Number(f.get(fd.name)) : f.get(fd.name); });
-    records[t.id].unshift(r); save(); renderAll();
-    form.reset(); form.querySelector('[name=startDate]').value = hoje();
-    form.querySelector('[name=responsible]').value = 'Iran Vilacas';
+      result: f.get('result'), notes: f.get('notes'),
+      inspector: f.get('inspector'), qualification: f.get('qualification'), procedure: f.get('procedure'),
+      acceptanceCriteria: f.get('acceptanceCriteria'), requestedBy: f.get('requestedBy'),
+      executedBy: f.get('executedBy'), responsible: f.get('executedBy'),
+      verifiedBy: f.get('verifiedBy'), approvedBy: f.get('approvedBy'), conclusion: f.get('conclusion') };
+    t.fields.forEach(fd => { const v = f.get(fd.name); r[fd.name] = fd.type === 'number' ? (v === '' ? '' : Number(v)) : v; });
+    readPhotos(form.querySelector('[name=photos]').files).then(photos => {
+      r.photos = photos;
+      records[t.id].unshift(r); save(); renderAll();
+      form.reset(); form.querySelector('[name=startDate]').value = hoje();
+      form.querySelector('[name=inspector]').value = 'Iran Vilacas';
+      form.querySelector('[name=executedBy]').value = 'Iran Vilacas';
+    });
   };
 });
 document.querySelectorAll('.type-search').forEach(inp => { inp.oninput = () => renderType(TYPES.find(t => t.id === inp.dataset.type)); });
@@ -227,9 +300,14 @@ function renderEquip() {
 }
 window.laudo = id => {
   const e = items.find(x => x.id === id);
-  $('#reportText').textContent = C.reportText(e, new Date().toLocaleDateString('pt-BR')) +
-    `\nInício: ${fmtData(e.startDate)} | Avanço: ${C.clampProgress(e.progress)}% (${C.progressStatus(e.progress)})`;
-  const img = $('#reportImg'); img.src = e.photo || ''; img.style.display = e.photo ? 'block' : 'none';
+  const sc = C.riskScore(e), lv = C.riskLevel(sc);
+  $('#reportText').textContent = C.technicalReportText({ typeTitle: 'Inspeção de Equipamentos',
+    record: { ...e, title: e.name, tag: e.name, result: lv.label + ' · score ' + sc + '/100' },
+    dateStr: new Date().toLocaleDateString('pt-BR'), startDateStr: fmtData(e.startDate),
+    details: [`Tipo: ${e.type} | Ambiente: ${e.environment}`, `Corrosão (0-10): ${e.corrosion}`,
+      `Espessura restante (%): ${e.thickness}`, `Score de risco: ${sc}/100 — ${lv.label}`,
+      `Recomendação: ${lv.action}`, `Evidências fotográficas: ${e.photo ? 1 : 0} foto(s)`] });
+  showReportPhotos(e.photo ? [e.photo] : []);
   $('#reportDlg').showModal();
 };
 window.remover = id => { items = items.filter(x => x.id !== id); save(); renderAll(); };
@@ -243,7 +321,11 @@ $('#form').onsubmit = e => {
     items.unshift({ id: Date.now(), name: f.get('name'), type: f.get('type'), location: f.get('location'),
       environment: f.get('environment'), corrosion: +f.get('corrosion'), thickness: +f.get('thickness'),
       ageYears: +f.get('ageYears'), coating: f.get('coating'), notes: f.get('notes'), photo,
-      startDate: f.get('startDate') || hoje(), progress: C.clampProgress(f.get('progress')) });
+      startDate: f.get('startDate') || hoje(), progress: C.clampProgress(f.get('progress')),
+      inspector: f.get('inspector'), qualification: f.get('qualification'), procedure: f.get('procedure'),
+      acceptanceCriteria: f.get('acceptanceCriteria'), requestedBy: f.get('requestedBy'),
+      executedBy: f.get('executedBy'), responsible: f.get('executedBy'),
+      verifiedBy: f.get('verifiedBy'), approvedBy: f.get('approvedBy'), conclusion: f.get('conclusion') });
     save(); renderAll(); e.target.reset();
     $('#corrOut').textContent = 4; $('#progOut').textContent = '0%';
     document.querySelector('#form [name=startDate]').value = hoje();
@@ -252,13 +334,85 @@ $('#form').onsubmit = e => {
   if (file && file.size) { const r = new FileReader(); r.onload = () => add(r.result); r.readAsDataURL(file); } else add('');
 };
 
+
+/* ---------- Não conformidades ---------- */
+function renderNC() {
+  const el = $('#ncList'); if (!el) return;
+  const sum = C.ncSummary(nonconformities, hoje());
+  $('#ncKpis').innerHTML = [['Abertas', sum.open], ['Encerradas', sum.closed], ['Vencidas (abertas)', sum.overdue], ['Total', sum.total]]
+    .map(x => `<div class="kpi"><b>${x[1]}</b><small>${x[0]}</small></div>`).join('');
+  const q = ($('#ncSearch')?.value || '').toLowerCase();
+  el.innerHTML = nonconformities
+    .filter(x => (x.title + x.related + x.responsible + x.status).toLowerCase().includes(q))
+    .map(x => {
+      const overdue = x.status !== 'Encerrada' && x.deadline && x.deadline < hoje();
+      return `<article class="item"><div style="flex:1">
+      <b>${esc(x.title)}</b> <span class="badge ${x.status === 'Encerrada' ? 'Concluída' : 'result-Reprovado'}">${esc(x.status)}</span>
+      ${overdue ? '<span class="badge Crítico">Vencida</span>' : ''}<br>
+      <small>${esc(x.related || '—')} • ${esc(x.classification || '')} • Responsável: ${esc(x.responsible || '—')} • Prazo: ${fmtData(x.deadline)}</small><br>
+      <small><b>Descrição:</b> ${esc(x.description || '—')}</small><br>
+      <small><b>Ação corretiva:</b> ${esc(x.action || '—')}</small>
+      ${x.closureProof ? `<br><small><b>Comprovação:</b> ${esc(x.closureProof)}</small>` : ''}
+      ${x.closureApproval ? `<br><small><b>Aprovação do encerramento:</b> ${esc(x.closureApproval)}</small>` : ''}
+      ${x.photo ? `<div class="thumbs"><img src="${x.photo}" alt="Evidência da não conformidade"></div>` : ''}
+      <div class="row"><button onclick="toggleNC(${x.id})">${x.status === 'Encerrada' ? 'Reabrir' : 'Encerrar'}</button>
+      <button onclick="removerNC(${x.id})">Excluir</button></div></div></article>`;
+    }).join('') || '<p>Nenhuma não conformidade cadastrada.</p>';
+}
+window.toggleNC = id => {
+  const x = nonconformities.find(n => n.id === id); if (!x) return;
+  x.status = x.status === 'Encerrada' ? 'Aberta' : 'Encerrada'; save(); renderAll();
+};
+window.removerNC = id => { nonconformities = nonconformities.filter(x => x.id !== id); save(); renderAll(); };
+const ncForm = $('#ncForm');
+if (ncForm) ncForm.onsubmit = e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  readPhotos(e.target.querySelector('[name=photo]').files).then(photos => {
+    nonconformities.unshift({ id: Date.now(), title: f.get('title'), related: f.get('related'),
+      classification: f.get('classification'), description: f.get('description'),
+      responsible: f.get('responsible'), deadline: f.get('deadline'), action: f.get('action'),
+      status: f.get('status'), closureProof: f.get('closureProof'),
+      closureApproval: f.get('closureApproval'), photo: photos[0] || '' });
+    save(); renderAll(); e.target.reset();
+    e.target.querySelector('[name=responsible]').value = 'Iran Vilacas';
+  });
+};
+const ncSearch = $('#ncSearch'); if (ncSearch) ncSearch.oninput = renderNC;
+
+/* ---------- Backup JSON ---------- */
+const exportBtn = $('#exportBtn');
+if (exportBtn) exportBtn.onclick = () => {
+  const backup = C.makeBackup({ equipments: items, records, nonconformities });
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'inspecao-industrial-backup-' + hoje() + '.json';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $('#backupMsg').textContent = 'Backup exportado em JSON.';
+};
+const importFile = $('#importFile');
+if (importFile) importFile.onchange = () => {
+  const file = importFile.files[0]; if (!file) return;
+  file.text().then(text => {
+    const data = C.parseBackup(text);
+    if (!confirm('Importar backup e substituir os dados atuais deste navegador?')) return;
+    items = data.equipments; records = data.records; nonconformities = data.nonconformities;
+    GENERIC.forEach(t => { if (!Array.isArray(records[t.id])) records[t.id] = []; });
+    save(); renderAll();
+    $('#backupMsg').textContent = 'Backup importado com sucesso.';
+  }).catch(err => { $('#backupMsg').textContent = 'Erro ao importar: ' + err.message; })
+    .finally(() => { importFile.value = ''; });
+};
+
 /* ---------- Visão geral ---------- */
 function renderGeral() {
   const byType = { equipamentos: items, ...records };
   const all = C.overallProgress(byType), s = C.summary(items);
   $('#kpis').innerHTML = [['Inspeções (todas)', all.total], ['Em andamento', all.running],
     ['Concluídas', all.done], ['Avanço médio', all.avgProgress + '%'],
-    ['Equipamentos críticos', s.critical], ['Score médio', s.avgScore + '/100']]
+    ['Equipamentos críticos', s.critical], ['Score médio', s.avgScore + '/100'],
+    ['Não conformidades abertas', C.ncSummary(nonconformities, hoje()).open],
+    ['Não conformidades vencidas', C.ncSummary(nonconformities, hoje()).overdue]]
     .map(x => `<div class="kpi"><b>${x[1]}</b><small>${x[0]}</small></div>`).join('');
   $('#typeCards').innerHTML = TYPES.map(t => {
     const sum = C.typeSummary(byType[t.id]);
@@ -272,6 +426,6 @@ function renderGeral() {
     `<li><b>${esc(a.name)}</b> — score ${a.score} <span class="badge ${a.level}">${a.level}</span></li>`).join('')
     : '<li>Nenhum alerta alto/crítico 🎉</li>';
 }
-function renderAll() { renderGeral(); renderEquip(); GENERIC.forEach(renderType); }
+function renderAll() { renderGeral(); renderEquip(); GENERIC.forEach(renderType); renderNC(); }
 $('#printBtn').onclick = () => window.print();
 renderAll(); showPage();
