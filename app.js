@@ -33,6 +33,14 @@ const TYPES = [
      {name:'nominal', label:'Espessura nominal (mm)', type:'number', step:'0.1', min:0, required:true, value:12.7},
      {name:'measured', label:'Espessura medida (mm)', type:'number', step:'0.1', min:0, required:true, value:10.2},
      {name:'device', label:'Aparelho / sonda', placeholder:'Ex.: Ultrassom 5 MHz, sonda dupla'}]},
+ { id:'ultrassom', icon:'🔊', label:'Ultrassom', title:'Ultrassom (UT)',
+   desc:'Ensaio não destrutivo por ondas sonoras de alta frequência para detectar descontinuidades internas e medir espessura, sem danificar a peça.',
+   fields:[
+     {name:'piece', label:'Peça / junta', required:true, placeholder:'Ex.: Junta J-15 — vaso V-101, solda circunferencial'},
+     {name:'technique', label:'Técnica', type:'select', options:['Pulso-eco','Phased array (PAUT)','TOFD','Transmissão']},
+     {name:'probe', label:'Cabeçote / sonda', placeholder:'Ex.: Angular 60°, 4 MHz'},
+     {name:'couplant', label:'Acoplante', type:'select', options:['Gel','Óleo','Água','Graxa']},
+     {name:'indications', label:'Indicações encontradas', placeholder:'Ex.: eco de fundo reduzido; indicação a 8 mm de profundidade'}]},
  { id:'solda', icon:'🔥', label:'Ensaio Visual de Solda', title:'Ensaio Visual de Solda (EVS)',
    desc:'Inspeção visual de juntas soldadas: preparação, perfil do cordão, defeitos superficiais e critério de aceitação.',
    fields:[
@@ -60,6 +68,7 @@ const seedRecords = {
  lp:[{id:11,title:'Junta J-12 — tubulação L-88',location:'Área de processo',startDate:'2026-12-20',progress:60,result:'Pendente',responsible:'Iran Vilacas',notes:'Aguardando revelação da segunda metade.',piece:'Junta J-12 — tubulação L-88',method:'Visível colorido',developer:'Úmido não aquoso',dwell:15,indications:'1 indicação linear de 3 mm'}],
  pm:[{id:21,title:'Suporte S-04 — solda de filete',location:'Convés principal',startDate:'2026-12-19',progress:100,result:'Aprovado',responsible:'Iran Vilacas',notes:'Sem indicações relevantes.',piece:'Solda de filete — suporte S-04',technique:'Yoke (eletroímã)',particle:'Úmida fluorescente',current:'Alternada (CA)',indications:'Nenhuma'}],
  espessura:[{id:31,title:'Linha L-88 — ponto P3',location:'Área de processo',startDate:'2026-12-18',progress:80,result:'Observação',responsible:'Iran Vilacas',notes:'Repetir medição na próxima parada.',point:'Linha L-88 — ponto P3 (curva 90°)',nominal:12.7,measured:9.8,device:'Ultrassom 5 MHz, sonda dupla'}],
+ ultrassom:[{id:61,title:'Junta J-15 — vaso V-101',location:'Plataforma — convés principal',startDate:'2026-12-22',progress:50,result:'Pendente',responsible:'Iran Vilacas',notes:'Varredura da metade superior concluída.',piece:'Junta J-15 — vaso V-101, solda circunferencial',technique:'Pulso-eco',probe:'Angular 60°, 4 MHz',couplant:'Gel',indications:'Sem indicações relevantes até o momento'}],
  solda:[{id:41,title:'Junta J-07 — vaso V-101',location:'Plataforma — convés principal',startDate:'2026-12-21',progress:30,result:'Pendente',responsible:'Iran Vilacas',notes:'Inspeção visual em andamento.',joint:'Junta J-07 — vaso V-101, costado',process:'Eletrodo revestido (SMAW)',defects:'Respingos e mordedura leve',criterion:'Procedimento interno'}],
  pintura:[{id:51,title:'Tanque T-204 — lado norte',location:'Terminal terrestre',startDate:'2026-12-12',progress:90,result:'Aprovado',responsible:'Iran Vilacas',notes:'Retoque pontual no rodapé.',substrate:'Costado do tanque T-204 — lado norte',system:'Epóxi 2 demãos + PU acabamento',dft:285,adhesion:'Boa',coatingState:'Íntegro'}]
 };
@@ -97,7 +106,7 @@ function summaryLine(list) {
 }
 
 /* ---------- Navegação por páginas ---------- */
-const PAGES = [{ id:'geral', icon:'📊', label:'Visão geral' }, ...TYPES];
+const PAGES = [{ id:'geral', icon:'📊', label:'Visão geral' }, ...TYPES, { id:'informacoes', icon:'ℹ️', label:'Informações' }];
 $('#tabs').innerHTML = PAGES.map(p =>
   `<a class="tab" data-page="${p.id}" href="#${p.id}">${p.icon} ${p.label}</a>`).join('');
 function showPage() {

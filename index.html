@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inspeção Industrial — Iran Vilacas</title><link rel="icon" href="marca-iran.jpg"><meta name="description" content="Inspeção Industrial de Iran Vilacas: equipamentos, líquido penetrante, partícula magnética, medição de espessura, ensaio visual de solda e pintura, com início, avanço e laudos."><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="brand"><img class="marca" src="marca-iran.jpg" alt="Marca de Iran Vilacas — personagem cyberpunk de óculos verdes"><div><h1>🏭 Inspeção Industrial</h1><p class="marca-nome">Iran Vilacas</p><p>Equipamentos • LP • PM • espessura • solda • pintura — início, avanço e laudos</p></div></div>
+<title>Inspeção Industrial — Iran Vilacas</title><link rel="icon" href="marca-iran.jpg"><meta name="description" content="Inspeção Industrial de Iran Vilacas: equipamentos, líquido penetrante, partícula magnética, medição de espessura, ultrassom, ensaio visual de solda e pintura, com início, avanço e laudos."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><img class="marca" src="marca-iran.jpg" alt="Marca de Iran Vilacas — personagem cyberpunk de óculos verdes"><div><h1>🏭 Inspeção Industrial</h1><p class="marca-nome">Iran Vilacas</p><p>Equipamentos • LP • PM • espessura • ultrassom • solda • pintura — início, avanço e laudos</p></div></div>
 <button id="printBtn">🖨️ Relatório geral</button></header>
 <nav id="tabs" aria-label="Tipos de inspeção"></nav>
 <main>
@@ -9,7 +9,7 @@
 <section class="kpis" id="kpis"></section>
 <div class="card"><h2>📊 Avanço por tipo de inspeção</h2><p class="hint">Toque num cartão para abrir a página daquele ensaio, cadastrar e acompanhar início e avanço.</p><div id="typeCards" class="type-cards"></div></div>
 <div class="card" style="margin-top:16px"><h2>⚠️ Alertas de corrosão (equipamentos)</h2><ul id="alerts"></ul></div>
-<section class="card info" id="sobre"><h2>Sobre o projeto</h2><p>Plataforma criada por <b>Iran Vilacas</b>, unindo experiência offshore e de inspeção de pintura com Sistemas de Informação. Cada tipo de ensaio tem sua página: <b>Inspeção de Equipamentos</b>, <b>Líquido Penetrante (LP)</b>, <b>Partícula Magnética (PM)</b>, <b>Medição de Espessura</b>, <b>Ensaio Visual de Solda</b> e <b>Pintura</b> — com formulário próprio, data de início, avanço em % e status.</p></section>
+<section class="card info" id="sobre"><h2>Sobre o projeto</h2><p>Plataforma criada por <b>Iran Vilacas</b>, unindo experiência offshore e de inspeção de pintura com Sistemas de Informação. Cada tipo de ensaio tem sua página: <b>Inspeção de Equipamentos</b>, <b>Líquido Penetrante (LP)</b>, <b>Partícula Magnética (PM)</b>, <b>Medição de Espessura</b>, <b>Ultrassom</b>, <b>Ensaio Visual de Solda</b> e <b>Pintura</b> — com formulário próprio, data de início, avanço em % e status.</p></section>
 <section class="card info" id="como-funciona"><h2>Como funciona</h2><ol><li><b>Escolha o tipo</b> de inspeção nas abas acima.</li><li><b>Cadastre</b> com os campos daquele ensaio, data de <b>início</b> e <b>avanço inicial</b>.</li><li><b>Atualize o avanço</b> pelo controle deslizante na lista: 0% = não iniciada, 1–99% = em andamento, 100% = concluída.</li><li><b>Acompanhe</b> o avanço médio por tipo na visão geral e gere laudos/relatório em PDF.</li></ol></section>
 <section class="card info" id="beneficios"><h2>Benefícios</h2><ul><li>Uma página para cada ensaio, sem misturar registros.</li><li>Início e avanço visíveis: sabe o que começou, o que está andando e o que concluiu.</li><li>Score de risco de corrosão e alertas nos equipamentos.</li><li>Laudo padronizado, pronto para imprimir ou salvar em PDF.</li><li>Funciona no celular e no computador, sem instalar nada.</li></ul></section>
 <section class="card info" id="faq"><h2>Perguntas frequentes</h2>
@@ -44,7 +44,42 @@
 
 <!-- Páginas dos demais ensaios são geradas pelo app.js a partir da configuração de cada tipo -->
 <div id="typePages"></div>
+
+<!-- INFORMAÇÕES -->
+<section class="page" id="page-informacoes" hidden>
+<div class="card page-head"><h2>ℹ️ Informações</h2><p class="hint">Guia rápido e educativo sobre cada tipo de inspeção. Conteúdo de estudo — não substitui normas, procedimentos nem profissionais certificados.</p></div>
+
+<section class="card info"><h2>🏭 Inspeção de Equipamentos</h2>
+<p><b>O que é:</b> avaliação do estado de vasos de pressão, tanques, tubulações, estruturas e guindastes para identificar corrosão, danos e perda de material.</p>
+<p><b>Para que serve:</b> prevenir falhas, vazamentos e acidentes, priorizar manutenção e prolongar a vida útil do equipamento.</p>
+<p><b>Como funciona:</b></p><ol><li>Levantamento do histórico e dos dados do equipamento (tag, tipo, local, ambiente).</li><li>Inspeção visual e registro com foto das áreas críticas.</li><li>Medições complementares (espessura, ensaios não destrutivos) quando necessário.</li><li>Classificação do risco e recomendação: monitorar, planejar manutenção ou intervir.</li><li>Laudo com prazo de reinspeção.</li></ol>
+<p><b>Cuidados:</b> seguir normas e procedimentos da empresa, usar EPI, e respeitar prazos de inspeção de equipamentos pressurizados.</p></section>
+
+<section class="card info"><h2>💧 Inspeção de Líquido Penetrante (LP)</h2>
+<p><b>O que é:</b> ensaio não destrutivo que revela descontinuidades abertas na superfície, como trincas e poros, em materiais não porosos.</p>
+<p><b>Para que serve:</b> detectar trincas superficiais em soldas e peças, inclusive em materiais não magnéticos (ex.: aço inoxidável, alumínio).</p>
+<p><b>Como funciona:</b></p><ol><li><b>Limpeza</b> da superfície.</li><li>Aplicação do <b>penetrante</b> (visível colorido ou fluorescente) e tempo de penetração.</li><li><b>Remoção</b> do excesso de penetrante.</li><li>Aplicação do <b>revelador</b>, que puxa o penetrante de dentro das descontinuidades.</li><li><b>Avaliação</b> das indicações que aparecem na superfície.</li></ol>
+<p><b>Limitações:</b> só detecta defeitos abertos na superfície; superfície suja, porosa ou pintura podem mascarar o resultado.</p></section>
+
+<section class="card info"><h2>🧲 Inspeção de Partícula Magnética (PM)</h2>
+<p><b>O que é:</b> ensaio não destrutivo para materiais <b>ferromagnéticos</b> (ex.: aço carbono), que revela descontinuidades superficiais e subsuperficiais próximas da superfície.</p>
+<p><b>Para que serve:</b> encontrar trincas em soldas, eixos, ganchos e peças sujeitas a esforço.</p>
+<p><b>Como funciona:</b></p><ol><li><b>Magnetização</b> da peça (yoke/eletroímã, bobina, eletrodos ou condutor central).</li><li>Aplicação das <b>partículas</b> (úmidas fluorescentes/coloridas ou secas), que se acumulam onde há fuga de fluxo magnético.</li><li><b>Avaliação</b> das indicações formadas.</li><li><b>Desmagnetização</b> e limpeza ao final, quando exigido.</li></ol>
+<p><b>Limitações:</b> não funciona em materiais não magnéticos; a direção do campo influencia a detecção, por isso magnetiza-se em direções diferentes.</p></section>
+
+<section class="card info"><h2>📏 Inspeção de Espessura</h2>
+<p><b>O que é:</b> medição da espessura de parede de tubulações, vasos e tanques, geralmente por ultrassom, comparando a medida atual com a espessura nominal.</p>
+<p><b>Para que serve:</b> acompanhar corrosão e perda de material, calcular a perda em % e estimar a vida restante do equipamento.</p>
+<p><b>Como funciona:</b></p><ol><li>Definição dos <b>pontos de medição</b> (curvas, áreas de maior corrosão, pontos de monitoramento).</li><li>Preparação da superfície e uso de <b>acoplante</b>.</li><li>Medição com aparelho e sonda adequados, registrando nominal × medida.</li><li>Cálculo da <b>perda de espessura</b> e comparação com o mínimo admissível.</li><li>Registro no histórico para acompanhar a taxa de corrosão.</li></ol>
+<p><b>Cuidados:</b> calibrar o aparelho, repetir medições divergentes e manter os mesmos pontos nas próximas inspeções.</p></section>
+
+<section class="card info"><h2>🔊 Inspeção de Ultrassom (UT)</h2>
+<p><b>O que é:</b> ensaio não destrutivo que usa ondas sonoras de alta frequência para detectar descontinuidades <b>internas</b> e medir espessura, sem danificar a peça.</p>
+<p><b>Para que serve:</b> encontrar trincas internas, falta de fusão e inclusões em soldas e materiais, além de medir espessura de parede.</p>
+<p><b>Como funciona:</b></p><ol><li>Escolha da <b>técnica</b> (pulso-eco, phased array/PAUT, TOFD ou transmissão) e do cabeçote/sonda.</li><li>Aplicação de <b>acoplante</b> (gel, óleo ou água) entre sonda e peça.</li><li>Emissão dos pulsos e leitura dos <b>ecos</b> refletidos pelas descontinuidades e pela parede oposta.</li><li>Interpretação da posição e do tamanho das indicações.</li><li>Registro e laudo conforme procedimento.</li></ol>
+<p><b>Limitações:</b> exige superfície e geometria adequadas, calibração e inspetor qualificado para interpretar os sinais.</p></section>
+</section>
 </main>
 <dialog id="reportDlg"><pre id="reportText"></pre><img id="reportImg" alt=""><div class="row"><button onclick="window.print()">Imprimir / PDF</button><button onclick="document.getElementById('reportDlg').close()">Fechar</button></div></dialog>
-<footer><img class="marca-footer" src="marca-iran.jpg" alt="Marca de Iran Vilacas"><p><b>Inspeção Industrial — Iran Vilacas</b> • Sistemas de Informação • Rio das Ostras/RJ</p><p>Dados salvos só no navegador (localStorage). Score é regra determinística explicável, não substitui inspeção certificada.</p><nav><a href="#geral">Visão geral</a> • <a href="#equipamentos">Equipamentos</a> • <a href="#lp">LP</a> • <a href="#pm">PM</a> • <a href="#espessura">Espessura</a> • <a href="#solda">Solda</a> • <a href="#pintura">Pintura</a> • <a href="https://github.com/IranVilacas/inspecao-industrial-ia">GitHub</a></nav></footer>
+<footer><img class="marca-footer" src="marca-iran.jpg" alt="Marca de Iran Vilacas"><p><b>Inspeção Industrial — Iran Vilacas</b> • Sistemas de Informação • Rio das Ostras/RJ</p><p>Dados salvos só no navegador (localStorage). Score é regra determinística explicável, não substitui inspeção certificada.</p><nav><a href="#geral">Visão geral</a> • <a href="#equipamentos">Equipamentos</a> • <a href="#lp">LP</a> • <a href="#pm">PM</a> • <a href="#espessura">Espessura</a> • <a href="#ultrassom">Ultrassom</a> • <a href="#solda">Solda</a> • <a href="#pintura">Pintura</a> • <a href="#informacoes">Informações</a> • <a href="https://github.com/IranVilacas/inspecao-industrial-ia">GitHub</a></nav></footer>
 <script src="core.js"></script><script src="app.js"></script></body></html>
